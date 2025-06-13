@@ -22,7 +22,7 @@ public class AppTest {
         assertTrue(App.isPalindrome("Madam"));// upper and lower
         assertTrue(App.isPalindrome("kayak"));// one palindrome word
         assertFalse(App.isPalindrome("flat"));// one word that is not a palindrome
-        assertTrue(App.isPalindrome("pit & pustule,crease & blotch"));// test with special chars
+        assertTrue(App.isPalindrome("A man, a plan, a canal: Panama"));// test with special chars
         assertTrue(App.isPalindrome("e3265&^&5623e"));// test with special chars and numbers
     }
 
