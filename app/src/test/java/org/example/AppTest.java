@@ -51,7 +51,7 @@ public class AppTest {
     @Test
     public void testAverageWithNegatives() {
         assertEquals(-2.5, App.average(new int[]{-3, -2, -1, -4}), 0.0001);
-        assertEquals(0.0, App.average(new int[]{-8, 0, 9}), 0.0001);
+        assertEquals(0.0, App.average(new int[]{-8, 0,8}), 0.0001);
     }
 
     @Test(expected = IllegalArgumentException.class)
