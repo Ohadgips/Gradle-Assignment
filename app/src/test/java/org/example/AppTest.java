@@ -7,8 +7,57 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class AppTest {
-    @Test public void emptyExampleTest(){
+    @Test
+    public void emptyExampleTest() {
         App classUnderTest = new App();
         assertNotNull(classUnderTest);
     }
+
+    //Ohad Gips
+    @Test
+    public void testIsPalindrome() {
+
+        assertTrue(App.isPalindrome(""));// empty string
+        assertTrue(App.isPalindrome("a"));// test single char
+        assertTrue(App.isPalindrome("Madam"));// upper and lower
+        assertTrue(App.isPalindrome("kayak"));// one palindrome word
+        assertFalse(App.isPalindrome("flat"));// one word that is not a palindrome
+        assertTrue(App.isPalindrome("pit & pustule,crease & blotch"));// test with special chars
+        assertTrue(App.isPalindrome("e3265&^&5623e"));// test with special chars and numbers
+    }
+
+    @Test
+    public void testIsPrime() {
+        assertTrue(App.isPrime(2));// a prime number
+        assertTrue(App.isPrime(5));// a prime number
+
+        assertFalse(App.isPrime(10));// standard false test divisible 2,5
+        assertFalse(App.isPrime(9)); // standard false test divisible 3
+
+        assertFalse(App.isPrime(0)); //suppose to be false n < 2
+        assertFalse(App.isPrime(1)); //suppose to be false n < 2
+
+        assertFalse(App.isPrime(10000)); //big num test
+        assertTrue(App.isPrime(7919)); //big prime num test
+
+    }
+    // Ohad Gips - Test For average
+    @Test
+    public void testAverageNormal() {
+        assertNotEquals(3.0, App.average(new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}),0.0001 );
+        assertEquals(5.5, App.average(new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}),0.0001 );
+        assertEquals(10.0, App.average(new int[]{10}),0.0001 ); //single int in array
+    }
+    @Test
+    public void testAverageWithNegatives() {
+        assertEquals(-2.5, App.average(new int[]{-3, -2, -1, -4}), 0.0001);
+        assertEquals(0.0, App.average(new int[]{-8, 0, 9}), 0.0001);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testAverageEmptyArray() {
+        App.average(new int[]{});
+    }
+
+
 }
