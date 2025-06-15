@@ -4,6 +4,9 @@
 package org.example;
 
 import org.junit.Test;
+
+import java.util.List;
+
 import static org.junit.Assert.*;
 
 public class AppTest {
@@ -59,5 +62,56 @@ public class AppTest {
         App.average(new int[]{});
     }
 
+    // Yuval Shwartz- adding two integers
+    @Test
+    public void testAddTwoPositiveIntegers() {
+        assertEquals(14, App.add(6, 8));
+        assertEquals(5, App.add(4, 1));
+    }
+    @Test
+    public void testAddTwoNegativeIntegers() {
+        assertEquals(-3, App.add(-2, -1));
+        assertEquals(-5, App.add(-4, -1));
+    }
+
+    @Test
+    public void testAddTwoNegativeAndPositiveIntegers() {
+        assertEquals(-1, App.add(-2, 1));
+        assertEquals(-2, App.add(4, -6));
+    }
+
+    @Test
+    public void testAddZeroIntegers() {
+        assertEquals(1, App.add(0, 1));
+        assertEquals(45, App.add(45, 0));
+    }
+
+    // Yuval Shwartz - reverse String
+    @Test
+    public void testReverseString() {
+        assertEquals("!ydobyrevE iH", App.reverse("Hi Everybody!"));
+        assertEquals("olleH", App.reverse("Hello"));
+        assertEquals("racecar", App.reverse("racecar"));
+        assertEquals("level", App.reverse("level"));
+        assertEquals("!OOB", App.reverse("BOO!"));
+        assertEquals("?was I tac a ro rac a ti saW", App.reverse("Was it a car or a cat I saw?"));
+    }
+
+    // Yuval Shwartz - filter even number from a list
+
+    @Test
+    public void testMostCommonWordNormal() {
+        assertEquals("hii", App.mostCommonWord("hii bye hii bye bye hii hii hii"));
+        assertEquals("hello", App.mostCommonWord("hello yuval, hello ohad"));
+        assertEquals("what", App.mostCommonWord("what is your problem? what do you mean"));
+        assertEquals("the", App.mostCommonWord("the they do die bye the"));
+        assertEquals("cat", App.mostCommonWord("cat dog cat bird dog"));
+        assertEquals("no", App.mostCommonWord("no nooo no no no!"));
+    }
+
+    @Test
+    public void testMostCommonWordEmpty() {
+        assertEquals("", App.mostCommonWord(""));
+    }
 
 }
