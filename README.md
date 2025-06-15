@@ -16,9 +16,22 @@
  - To run all test together run: `./gradlew clean test`
  - To run all test with scan together run: `./gradlew clean test --scan`
 ## Yuval - I Choose:
-1. reverse given string
-2. add two integers
-3. filter even numbers from a list of integers
+### 1. add two integers
+#### (testAddTwoIntegers)
+1.1 Run test for adding two positive integers: `./gradlew test --tests "AppTest.testAddTwoPositiveIntegers"`
+1.2 Run test for adding two negitive integers: `./gradlew test --tests "AppTest.testAddTwoNegativeIntegers"`
+1.3 Run test for adding a positive and a negitive integers: `./gradlew test --tests "AppTest.testAddTwoNegativeAndPositiveIntegers"`
+1.4 Run test for adding an integers and a zero: `./gradlew test --tests "AppTest.testAddZeroIntegers"`
+note: To run all test with scan: ``./gradlew test --scan --tests "AppTest.___"``
+### 2. reverse given string
+#### (testReverseString)
+2.1 Run test for reverse a string: `./gradlew test --test "AppTest.testReverseString"`
+2.2 To run with a scan: `./gradlew test --scan --test "AppTest.testReverseString"`
+### 3. filter even numbers from a list of integers
+#### (testMostCommonWord)
+3.1 Run test for find the most common word in a String: `./gradlew test --test "AppTest.testMostCommonWordNormal`
+3.2 Run test for an empty String: `./gradlew test --test "AppTest.testMostCommonWordEmpty`
+note: To run all test with scan: ``./gradlew test --scan --tests "AppTest.___"``
 
 ## Ohad Gips - I Choose:
 ### 1. Check if a string is a palindrome 
